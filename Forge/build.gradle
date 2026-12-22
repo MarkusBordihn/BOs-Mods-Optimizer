@@ -124,6 +124,9 @@ jar {
 shadowJar {
   archiveClassifier = ''
   configurations = [project.configurations.shade]
+  from(rootProject.file('licenses')) {
+    into 'META-INF/licenses'
+  }
   relocate 'com.moandjiezana.toml', "${project.group}.thirdparty.toml4j"
   relocate 'com.github.zafarkhaja', "${project.group}.thirdparty.semver"
   finalizedBy 'reobfShadowJar'

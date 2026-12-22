@@ -5,6 +5,10 @@
 This change log includes the summarized changes.
 For the full changelog, please go to the [GitHub History][history] instead.
 
+### v4.3.1
+
+- Changed the version number to match the releases for the other Minecraft versions.
+
 ### v4.3.0
 
 - Fixed #55, #54 by `adding mods-database-override.json` which will never be overwritten for

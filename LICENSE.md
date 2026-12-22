@@ -19,4 +19,23 @@ portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
 NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
 NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
-OR
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Assets
+
+Copyright 2021 Markus Bordihn. All rights reserved.
+
+Images, textures, models, sounds and logos are not covered by the MIT License. They may not be
+copied, modified or redistributed, in whole or in part, without written permission. Distributing
+the unmodified mod jar is permitted.
+
+## Third-party software
+
+The mod jar embeds the following libraries, relocated into its own package. Their license texts are
+included in `META-INF/licenses/` inside the mod jar and in [licenses/](licenses/).
+
+- [toml4j](https://github.com/mwanji/toml4j) 0.7.2, Copyright (c) 2013-2015 Moandji Ezana, MIT
+  License
+- [java-semver](https://github.com/zafarkhaja/jsemver) 0.9.0, Copyright 2012-2014 Zafar Khaja, MIT
+  License
