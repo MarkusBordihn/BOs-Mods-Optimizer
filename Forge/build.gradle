@@ -119,7 +119,6 @@ shadowJar {
   configurations = [project.configurations.shade]
   relocate 'com.moandjiezana.toml', "${project.group}.thirdparty.toml4j"
   relocate 'com.github.zafarkhaja', "${project.group}.thirdparty.semver"
-  finalizedBy 'reobfShadowJar'
   dependencies {
     include(dependency('com.moandjiezana.toml:toml4j:.*'))
     include(dependency('com.github.zafarkhaja:java-semver:.*'))
@@ -128,12 +127,6 @@ shadowJar {
 }
 
 assemble.dependsOn shadowJar
-
-reobf {
-  shadowJar {}
-}
-
-jar.finalizedBy('reobfJar')
 
 publishing {
   publications {

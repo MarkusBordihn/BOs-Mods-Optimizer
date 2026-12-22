@@ -2,6 +2,9 @@ plugins {
   id "org.jetbrains.gradle.plugin.idea-ext" version "1.1.8"
 }
 
+def ghostRefScript = file("${findProperty('ghostRefIndex')}/gradle/ghost-ref-minecraft-${minecraft_version}.gradle")
+if (ghostRefScript.isFile()) apply from: ghostRefScript
+
 subprojects {
 
   apply plugin: 'java'
@@ -33,7 +36,8 @@ subprojects {
   }
 
   tasks.register('wrapper', Wrapper) {
-    gradleVersion = '8.11'
+    gradleVersion = '8.11.1'
+    distributionSha256Sum = 'f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6'
   }
 
   tasks.withType(JavaCompile).configureEach {
