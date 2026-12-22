@@ -5,6 +5,11 @@
 This change log includes the summarized changes.
 For the full changelog, please go to the [GitHub History][history] instead.
 
+### v4.3.1
+
+- Fixed ModFileParser to improve mod type detection from filenames. Thanks to `init`.
+- Added additional tests for mod type detection from filenames.
+
 ### v4.3.0
 
 - Fixed #55, #54 by `adding mods-database-override.json` which will never be overwritten for

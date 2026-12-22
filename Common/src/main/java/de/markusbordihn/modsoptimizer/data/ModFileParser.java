@@ -62,20 +62,32 @@ public class ModFileParser {
 
   protected ModFileParser() {}
 
+  static ModType getModTypeByFileName(String fileName) {
+    String normalizedFileName = fileName.toLowerCase(Locale.ROOT);
+    if (normalizedFileName.endsWith(".jar")) {
+      if (normalizedFileName.contains("-neoforge-")
+          || normalizedFileName.endsWith("-neoforge.jar")) {
+        return ModType.NEOFORGE;
+      } else if (normalizedFileName.contains("-fabric-")
+          || normalizedFileName.endsWith("-fabric.jar")) {
+        return ModType.FABRIC;
+      } else if (normalizedFileName.contains("-forge-")
+          || normalizedFileName.endsWith("-forge.jar")) {
+        return ModType.FORGE;
+      } else if (normalizedFileName.contains("-quilt-")
+          || normalizedFileName.endsWith("-quilt.jar")) {
+        return ModType.QUILT;
+      }
+    }
+    return ModType.UNKNOWN;
+  }
+
   private static ModType getModTypeByFile(Manifest manifest, JarFile jarFile) {
 
     // File name based check.
-    String fileName = jarFile.getName().toLowerCase(Locale.ROOT);
-    if (fileName.endsWith(".jar")) {
-      if (fileName.contains("-neoforge-") || fileName.endsWith("-neoforge.jar")) {
-        return ModType.NEOFORGE;
-      } else if (fileName.startsWith("-fabric-") || fileName.endsWith("-fabric.jar")) {
-        return ModType.FABRIC;
-      } else if (fileName.startsWith("-forge-") || fileName.endsWith("-forge.jar")) {
-        return ModType.FORGE;
-      } else if (fileName.startsWith("-quilt-") || fileName.endsWith("-quilt.jar")) {
-        return ModType.QUILT;
-      }
+    ModType modTypeFromFileName = getModTypeByFileName(jarFile.getName());
+    if (modTypeFromFileName != ModType.UNKNOWN) {
+      return modTypeFromFileName;
     }
 
     // Simple check for Mixed mods and other special cases.
@@ -267,6 +279,13 @@ public class ModFileParser {
       if (modsToml.getString("modLoader") != null
           && modsToml.getString("modLoader").equalsIgnoreCase("lowcodefml")) {
         environment = ModEnvironment.DATA_PACK;
+      }
+
+      // Forge skips clientSideOnly mod files on dedicated servers; NeoForge has no such key.
+      if (environment == ModEnvironment.UNKNOWN
+          && modType == ModType.FORGE
+          && isForgeClientSideOnly(modsToml, path)) {
+        environment = ModEnvironment.CLIENT;
       }
 
       // Parse version number.
@@ -603,6 +622,15 @@ public class ModFileParser {
     }
 
     return ModFileData.EMPTY_TIMESTAMP;
+  }
+
+  private static boolean isForgeClientSideOnly(Toml modsToml, Path path) {
+    try {
+      return Boolean.TRUE.equals(modsToml.getBoolean("clientSideOnly"));
+    } catch (ClassCastException e) {
+      Constants.LOG.warn("⚠ Found non-boolean clientSideOnly value in the mods.toml file {}!", path);
+      return false;
+    }
   }
 
   private static boolean hasAttributeValue(String name, Attributes attributes) {

@@ -309,4 +309,22 @@ class ModDataTests {
     assertEquals(ModEnvironment.DATA_PACK, sampleModFileData03.environment());
     assertEquals("explorify", sampleModFileData03.id());
   }
+
+  @Test
+  @DisplayName("Forge clientSideOnly overrides dependency side BOTH")
+  void testReadRawModInfo_Forge_ClientSideOnly() {
+    ModFileData modFileData = ModData.readRawModInfo(testModFiles, "forge_test_mod_07.jar");
+    assertEquals(ModType.FORGE, modFileData.modType());
+    assertEquals(ModEnvironment.CLIENT, modFileData.environment());
+    assertEquals("client_side_only_test_mod", modFileData.id());
+  }
+
+  @Test
+  @DisplayName("NeoForge ignores clientSideOnly and keeps dependency side")
+  void testReadRawModInfo_NeoForge_IgnoresClientSideOnly() {
+    ModFileData modFileData = ModData.readRawModInfo(testModFiles, "neoforge_test_mod_05.jar");
+    assertEquals(ModType.NEOFORGE, modFileData.modType());
+    assertEquals(ModEnvironment.BOTH, modFileData.environment());
+    assertEquals("ignored_client_side_only_test_mod", modFileData.id());
+  }
 }
