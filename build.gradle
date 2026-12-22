@@ -4,7 +4,7 @@ plugins {
 }
 
 if (project.hasProperty('ghostRefIndex')) {
-  def ghostRefScript = file(project.ghostRefIndex)
+  def ghostRefScript = file("${project.ghostRefIndex}/gradle/ghost-ref-minecraft-${minecraft_version}.gradle")
   if (ghostRefScript.exists()) apply from: ghostRefScript
 }
 
@@ -35,6 +35,7 @@ subprojects {
 
   tasks.register('wrapper', Wrapper) {
     gradleVersion = '9.5.1'
+    distributionSha256Sum = 'bafc141b619ad6350fd975fc903156dd5c151998cc8b058e8c1044ab5f7b031f'
     distributionType = Wrapper.DistributionType.BIN
   }
 
